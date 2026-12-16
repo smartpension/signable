@@ -28,5 +28,9 @@ module Signable
       self.class.client.remind self.class.entry_point, fingerprint
     end
 
+    def download
+      self.class.client.download self.class.entry_point, fingerprint
+    end
+
   end
 end

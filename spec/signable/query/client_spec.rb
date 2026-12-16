@@ -265,6 +265,45 @@ describe Signable::Query::Client, :aggregate_failures do
     end
   end
 
+  describe '#download' do
+    subject(:download) { client.download('envelopes', 'FINGERPRINT') }
+
+    let(:url) { 'https://api.signable.co.uk/v1/envelopes/FINGERPRINT/download' }
+
+    context 'when the envelope exists' do
+      before do
+        stub_request(:get, url)
+          .with(basic_auth: [Signable.configuration.api_key.to_s, ''])
+          .to_return(status: 200, body: '%PDF-1.4 signed',
+                     headers: { 'Content-Type' => 'application/pdf',
+                                'Content-Disposition' => 'attachment; filename="agreement.pdf"' })
+      end
+
+      it 'returns the raw file with its headers' do
+        expect(download.ok?).to be(true)
+        expect(download.http_response.body).to eq('%PDF-1.4 signed')
+        expect(download.http_response.headers['content-type']).to eq('application/pdf')
+        expect(download.http_response.headers['content-disposition']).to include('agreement.pdf')
+      end
+    end
+
+    context 'when the envelope does not exist' do
+      before { stub_request(:get, url).to_return(status: 404, body: '{"message":"Not found"}') }
+
+      it 'returns a failed response' do
+        expect(download.ok?).to be(false)
+      end
+    end
+
+    context 'when the request times out' do
+      before { stub_request(:get, url).to_timeout }
+
+      it 'raises a timeout error' do
+        expect { download }.to raise_error(Net::OpenTimeout)
+      end
+    end
+  end
+
   describe '#remind' do
     context 'when envelope with provided fingerprint exists' do
       it 'gets a response confirming the reminder has been sent', vcr: 'client/envelopes/remind/success' do

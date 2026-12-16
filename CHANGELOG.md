@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+  - `Signable::Envelope.download(fingerprint)` / `Signable::Query::Client#download` wrap the `/download` endpoint
+    (PDF, or ZIP for multi-document envelopes). Unlike the other calls it verifies TLS and has a 30s timeout.
+
 ## [0.3.0] - 2024-10-22
 
 Bumped dependencies versions (ruby >= 3.1, activesupport >= 7.0)

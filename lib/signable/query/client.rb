@@ -6,6 +6,8 @@ module Signable
 
       include HTTParty
 
+      DOWNLOAD_TIMEOUT = 30
+
       def initialize
         self.class.base_uri "https://#{Signable.configuration.base_url}/v1"
         self.class.basic_auth Signable.configuration.api_key, ''
@@ -44,6 +46,13 @@ module Signable
 
       def remind(entry_point, id)
         response = self.class.put "/#{entry_point}/#{id}/remind"
+        Response.new response
+      end
+
+      # Returns the raw file (PDF, or ZIP for multi-document envelopes), so the body is not JSON.
+      # TLS verification is enforced here, unlike the other calls (see #initialize).
+      def download(entry_point, id)
+        response = self.class.get "/#{entry_point}/#{id}/download", verify: true, timeout: DOWNLOAD_TIMEOUT
         Response.new response
       end
 

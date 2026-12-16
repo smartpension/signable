@@ -25,6 +25,22 @@ describe Signable::Envelope do
     end
   end
 
+  describe '#download' do
+    it 'returns the file of the envelope with the fingerprint column value' do
+      Signable.configure do |config|
+        config.base_url = 'api.signable.co.uk'
+        config.api_key  = 'key'
+      end
+      stub_request(:get, 'https://api.signable.co.uk/v1/envelopes/FINGERPRINT/download')
+        .to_return(status: 200, body: 'zip', headers: { 'Content-Type' => 'application/zip' })
+
+      response = described_class.new(fingerprint: 'FINGERPRINT').download
+
+      expect(response.ok?).to be(true)
+      expect(response.http_response.body).to eq('zip')
+    end
+  end
+
   describe '#remind' do
     it 'calls remind on the Client object passing envelopes endpoint and fingerprint column value' do
       envelope = described_class.new(fingerprint: 'FINGERPRINT_COLUMN_VALUE')
