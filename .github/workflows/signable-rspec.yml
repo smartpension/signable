@@ -7,15 +7,17 @@ on:
 
 jobs:
   run_test_suite:
+    name: RSpec
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Ruby 3.3.4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.3.4
-      - name: Checkout
-        uses: actions/checkout@v2
-      - name: Run bundle install
+          ruby-version: "3.4.13"
+          bundler-cache: true
+      - name: Install gems
         run: |
           gem install bundler
           bundle install --jobs 4 --retry 3

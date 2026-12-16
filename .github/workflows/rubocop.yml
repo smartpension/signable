@@ -8,13 +8,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    name: RuboCop
     steps:
-      - name: Set up Ruby 3.3.4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.3.4
-      - name: Checkout
-        uses: actions/checkout@v2
+          ruby-version: "3.4.13"
+          bundler-cache: true
       - name: Install gems
         run: |
           gem install bundler
