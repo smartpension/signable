@@ -1,11 +1,21 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-16
 
 ### Added
-  - `Signable::Envelope.download(fingerprint)` / `Signable::Query::Client#download` wrap the `/download` endpoint
+  - `Signable::Envelope#download` / `Signable::Query::Client#download` wrap the `/download` endpoint
     (PDF, or ZIP for multi-document envelopes). Unlike the other calls it verifies TLS and has a 30s timeout.
+
+### Changed
+  - Updated the Ruby version used on CI.
+
+## [0.3.1] - 2026-02-26
+
+### Changed
+  - Upgraded `httparty` runtime dependency from `~> 0.13` to `~> 0.24`.
+  - Loosened development dependency constraints (`bundler`, `rspec`, `rubocop`, `rubocop-rspec`) and
+    updated the rubocop-rspec config and specs to match (no runtime changes).
 
 ## [0.3.0] - 2024-10-22
 
